@@ -1,14 +1,14 @@
 const express = require("express");
 const userRoutes = require('./routes/userRoutes');
 const productRoutes = require('./routes/productRoutes');
-const fs = require("fs");
+const logger = require("./middlewares/logger.middleware");
 
 const app = express();
 app.use(express.json());
 
-app.use("/users", userRoutes);
-app.use("/products", productRoutes);
+app.use("/users", logger, userRoutes);
+app.use("/products", logger, productRoutes);
 
-app.listen(3007, () => {
-    console.log('server running on port http://localhost:3007');
+app.listen(3000, () => {
+    console.log('server running on port http://localhost:3000');
 })

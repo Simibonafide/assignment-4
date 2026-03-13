@@ -21,7 +21,7 @@ const updateUser = (req, res) => {
   if (!updated) {
     return res.status(404).json({
       success: true,
-      date: updated,
+      data: updated,
     });
   }
 };

@@ -4,8 +4,8 @@ const validateProduct = require("../middlewares/validateProduct");
 const logger = require("../middlewares/logger.middleware");
 const productController = require("../controllers/productController");
 
-router.get("/:id", logger, productController.getProduct);
-router.post("/", logger, validateProduct, productController.createProduct);
+router.get("/", logger, productController.getProduct);
+router.post("/:id", validateProduct, logger, productController.createProduct);
 router.patch("/:id", logger, productController.updateProduct);
 router.delete("/:id", logger, productController.deleteProduct);
 

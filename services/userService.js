@@ -13,7 +13,10 @@ function writeData(data) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 }
 
-const getAll = () => readData();
+const getAll =  () => {
+  const users = readData();
+  return users;
+};
 
 const createUser = (userData) => {
   const users = readData();
